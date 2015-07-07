@@ -70,3 +70,11 @@ Option | Default | Description
 `map` | `datadata.map.key(keyOrOptions)` | The function to be used in the map step of the map/reduce algorithm. The function is passed a data object and an emitter function, and can use the emitter function to map data objects to keys.
 `reduce` | `datadata.emit.last()` | The function to be used in the reduce step of the map/reduce algorithm. The function is passed a key, an Array of values (as emitted by the map function), and an emitter function, and can use the emitter function to output the final result of the map/reduce algorithm.
 `geometryKey` |  `'__key__'` (The natural key calculated for geometry objects) | The property to use as a primary key to identify the geometry. Usually this has been set when calling `map.geometry()` and does not need to be modified.
+
+
+#### `map.meta(metadata)`
+
+Argument  | Value
+--------- |-------------
+`metadata` | An object containing metadata descriptors.
+
