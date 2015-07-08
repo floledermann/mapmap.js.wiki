@@ -1,29 +1,45 @@
 Most methods in the API specify only a minimum number of arguments - additional parameters can usually be passed through an `options` object.
 
 
-### Creating the `map`
+## Creating the `Map`
 
 
-#### `mapmap(element, [options])`
+### `mapmap(element, [options])`
 
 Argument  | Value
 --------- |-------------
-`element` | A *DOM element*, or a *String* containing a CSS selector expression.
-`options` | An *Options* object.
+`element` | The SVG Element the map should be consturcted with. Either a *DOM element*, or a *String* containing a CSS selector expression.
+`options` | An `options` object.
 
-Returns a new **map** object.
-
-##### Options
+##### `options`
 
 Option | Default | Description
 -----|---------|-------------
 `language` |  `'en'` | The language code to use. Used for localizing number formatters.
 
+Currently, maps can only be constructed from existing SVG elements. The `width` and `height` attributes of the map element **must** be set to determine the aspect ratio of the map. You can use CSS to size the map independently from its width and height attributes.
 
-### `map` methods
+Returns a new **map** object.
 
 
-#### `map.geometry(spec, [options])`
+
+##### Examples
+
+```js
+// creates a new map from the SVG element with id "theMap"
+var map = mapmap('#theMap');
+
+// creates a map with some options
+var map = mapmap('#theMap', {
+    language: 'de'
+});
+
+```
+
+## `Map` methods
+
+
+### `Map.geometry(spec, [options])`
 
 Argument  | Value
 --------- |-------------
@@ -46,7 +62,7 @@ Option | Default | Description
 `layers` | *\<generated layer name\>* | A *String* to be used as the name for the geometry layer, of an *Array* of Strings specifying which layers to use in case of formats that contain multiple layers (e.g. TopoJSON)
 
 
-#### `map.data(spec, [keyOrOptions])`
+### `Map.data(spec, [keyOrOptions])`
 
 Argument  | Value
 --------- |-------------
@@ -72,7 +88,7 @@ Option | Default | Description
 `geometryKey` |  `'__key__'` (The natural key calculated for geometry objects) | The property to use as a primary key to identify the geometry. Usually this has been set when calling `map.geometry()` and does not need to be modified.
 
 
-#### `map.meta(metadata)`
+### `Map.meta(metadata)`
 
 Argument  | Value
 --------- |-------------
