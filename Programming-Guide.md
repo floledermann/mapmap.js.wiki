@@ -3,6 +3,8 @@
 
 ### Metadata Specification
 
+#### Metadata Selectors
+
 #### Labels
 
 #### Quantitative Scales
