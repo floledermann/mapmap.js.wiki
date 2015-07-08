@@ -114,16 +114,18 @@ Argument  | Description
 --------- |-------------
 `metadata` | An object containing metadata descriptors.
 
+See [Programming Guide](Programming-Guide#metadata-specification)
+
 The object passed to `metadata` contains a number of wildcard patterns and their associated metadata descriptors. A metadata descriptor contains information about the field(s) matched by the pattern, such as human-readable name, value ranges and domains for representational attributes. The metadata specification is a central place to store all information about data fields; This information is used in many places where data is transformed into a visual representation.
 
 ##### Metadata Fields
 
 Field Name | Default | Description
 -----------|---------|-------------
-`label` | *\<field name\>* | Human-readable label for the field (long)
-`valueLabel` | *\<label\>* | Field label in places where a value is shown (short)
+`label` | *\<field name\>* | Human-readable label for the field (long). E.g. "Overall Unemployment Rate 2014"
+`valueLabel` | *\<label\>* | Field label in places where a value is shown (short) E.g. "Unemployment Rate"
 `scale` | `'quantize'` | The scale to use for transforming the value. Either the name one of [D3's scales](https://github.com/mbostock/d3/wiki/Scales) or a function transforming an input value into an output value.
-`domain` | *\<determined from min/max values of data\>* | Array containing the domain of values for the field.
+`domain` | *\<determined automatically\>* | Array containing the domain of values for the field. If not set, for numeric scales the min/max values of the actual data are used, for ordinal scales all values present are used as domain.
 `colors` | *[Colorbrewer YlGnBu\[6\]](http://colorbrewer2.org/?type=sequential&scheme=YlGnBu&n=6)* | Array containing the output domain for color values
 `valueLabels` | | For ordinal data, one entry for each value in domain. The human-readable representation of the value.
 `undefinedValue` | `'undefined'` | The value of the field if not present in the source data. By default, this is replaced by the string `'undefined'`; If you want to retain undefined values, set it to `null` or `undefined`.
