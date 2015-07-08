@@ -122,10 +122,10 @@ The object passed to `metadata` contains a number of wildcard patterns and their
 
 Field Name | Default | Description
 -----------|---------|-------------
-`label` | *\<field name\>* | Full human-readable label for the field. E.g. "Overall Unemployment Rate 2014"
-`valueLabel` | *\<label\>* | Shorter field label to use in places where a value is shown. E.g. "Unemployment Rate"
+`label` |  | Full human-readable label for the field, e.g. "Overall Unemployment Rate 2014". If not set, the field name is used.
+`valueLabel` |  | Shorter field label to use in places where a value is shown, e.g. "Unemployment Rate". If not set, *label* is used.
 `scale` | `'quantize'` | The scale to use for transforming the value. Either the name one of [D3's scales](https://github.com/mbostock/d3/wiki/Scales) or a function transforming an input value into an output value.
-`domain` | *\<determined automatically\>* | Array containing the domain of values for the field. If not set, for numeric scales the min/max values of the actual data are used, for ordinal scales all values present are used as domain.
+`domain` |  | Array containing the domain of values for the field. If not set, for numeric scales the min/max values of the actual data are used, for ordinal scales all values present are used as domain.
 `colors` | *[Colorbrewer YlGnBu\[6\]](http://colorbrewer2.org/?type=sequential&scheme=YlGnBu&n=6)* | Array containing the output domain for color values
 `valueLabels` | | For ordinal data, one entry for each value in domain. The human-readable representation of the value.
 `undefinedValue` | `'undefined'` | The value of the field if not present in the source data. By default, this is replaced by the string `'undefined'`; If you want to retain undefined values, set it to `null` or `undefined`.
