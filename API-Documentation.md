@@ -49,7 +49,7 @@ Argument  | Value
 Option | Default | Description
 -----|---------|-------------
 `key` |  `'id'` | The property to use as a primary key to identify the geometry. This is used to merge geometry with data.
-`layers` | *\<generated layer name\>* | A *String* to be used as the name for the geometry layer, of an *Array* of Strings specifying which layers to use in case of formats that contain multiple layers (e.g. TopoJSON)
+`layers` | | A *String* to be used as the name for the geometry layer, of an *Array* of Strings specifying which layers to use in case of formats that contain multiple layers (e.g. TopoJSON). If not specified, an automatically generated layer name is used.
 
 Adds geometry data to the map, wrapped in a named layer. [GeoJSON](http://geojson.org/) is supported out of the box, and [TopoJSON](https://github.com/mbostock/topojson) can be used if the library is available.
 
