@@ -1,7 +1,7 @@
 Most methods in the API specify only a minimum number of arguments - additional parameters can usually be passed through an `options` object.
 
 
-## Creating the `Map`
+## Creating the Map
 
 
 ### `mapmap(element, [options])`
@@ -34,7 +34,7 @@ var map = mapmap('#theMap', {
 ```
 
 
-## `Map` methods
+## Map methods
 
 
 ### `Map.geometry(spec, [options])`
