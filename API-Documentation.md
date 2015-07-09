@@ -19,7 +19,7 @@ Option | Default | Description
 
 Currently, maps can only be constructed from existing SVG elements. The `width` and `height` attributes of the map element **must** be set to determine the aspect ratio of the map. You can use CSS to size the map independently from its width and height attributes.
 
-Returns a new **map** object.
+Returns a new **[Map](#map-methods)** object.
 
 ##### Examples
 
