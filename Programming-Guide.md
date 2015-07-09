@@ -49,9 +49,11 @@ map.geometry('districts.geojson', 'iso')
 ```
 
 To support more complex transformations in a modular fashion, mapmap utilizes the [MapReduce](https://github.com/floledermann/mapmap.js/wiki/Programming-Guide#data-processing-with-mapreduce)
-programming model. MapReduce is a two-step process: First, each entity that should be part of the result is *mapped* to a *key*. Subsequently, all entities sharing identical keys are processed and *reduced* to a single entity.
+programming model. MapReduce is a two-step process: First, each entity that should be part of the result is *mapped* to a *key*. Subsequently, all entities sharing identical keys are processed and *reduced* to a single entity. Many data transformations needed in thematic mapping (e.g. filtering, aggregation, splitting, transforming keys) can be efficiently implemented using the MapReduce paradigm.
 
-Many data transformations needed in thematic mapping (e.g. filtering, aggregation, splitting, transforming keys) can be efficiently implemented using the MapReduce paradigm. For example, here is some code that aggregates population data for administrative districts from their municipalities. 
+Both steps in MapReduce are implemented as functions, that are called for each item separately - *map* is called with each data item, *reduce* with each key emitted by map and an Array of items mapped to that key. Both functions receive an `emit()` function as additional parameter, which is used to emit the result(s).
+
+For example, here is some code that aggregates population data for administrative districts from their municipalities. 
 
 ```js
 // This assumes the data is available only for municipalities
