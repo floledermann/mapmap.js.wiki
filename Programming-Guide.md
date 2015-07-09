@@ -20,6 +20,8 @@ map.geometry('admin.topojson', 'iso')
    });
 ```
 
+The `.then()` method also allows the map object to be used as a [Thenable](https://promisesaplus.com/).
+
 ### Metadata Specification
 
 #### Metadata Selectors
