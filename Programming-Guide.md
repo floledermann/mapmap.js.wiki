@@ -10,6 +10,18 @@ map.geometry('admin.topojson', 'iso')
    .on('click', mapmap.zoom());
 ```
 
+If you need to execute code after all resources specified so far, you can use the `.then()` method, providing a callback function.
+
+```js
+// The map will be drawn and the interaction handler installed
+// *after* the geometry file has loaded
+map.geometry('admin.topojson', 'iso')
+   .choropleth('population')
+   .then(function(){
+      console.log("Map loaded!");
+   });
+```
+
 ### Metadata Specification
 
 #### Metadata Selectors
