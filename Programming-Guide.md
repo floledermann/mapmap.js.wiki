@@ -35,6 +35,23 @@ map.geometry('admin.topojson', 'iso')
 
 ### Data Processing with Map/Reduce
 
+Data from CSV or JSON files can be joined with features specified in 
+GeoJSON even if the structure or field names do not match. Simple joins 
+can be performed by specifying the field names that should be used as 
+primary keys to identify matching entities.
+
+```js
+// Join geometry identified by the key 'iso' with
+// data from a CSV where the key field is called 'code'
+map.geometry('districts.geojson', 'iso')
+   .data('population.csv', 'code')
+   .choropleth('pop_count');
+```
+
+To support more complex transformations in a modular fashion, mapmap utilizes the [MapReduce](https://github.com/floledermann/mapmap.js/wiki/Programming-Guide#data-processing-with-mapreduce)
+programming model. MapReduce is a two-step process: First, each entity that should be part of the result is *mapped* to a *key*. Subsequently, all entities sharing identical keys are processed and *reduced* to a single entity.
+
+Many data transformations needed in thematic mapping (e.g. filtering, aggregation, splitting, transforming keys) can be efficiently implemented using the MapReduce paradigm. For example, here is some code that aggregates population data for administrative districts from their municipalities. 
 
 ```js
 // This assumes the data is available only for municipalities
@@ -57,6 +74,21 @@ map.geometry('districts.geojson', 'iso')
             }
             emit(key, result);
         }
+    });
+```
+
+Mapmap uses the [datadata library](https://github.com/floledermann/datadata.js) internally, which provides the MapReduce implementation and some helper functions for utilizing it. For example, using datadata helpers, the above code can be written like this:
+
+```js
+// Mapmap exposes a reference to the datadata library
+var dd = mapmap.datadata;
+
+map.geometry('districts.geojson', 'iso')
+	.data('population.csv', {
+        map: dd.map.key('code', function(c) {
+            return c.length == 5 && c.substring(0,3);
+        }),
+        reduce: dd.emit.sum('pop_count')
     });
 ```
 
