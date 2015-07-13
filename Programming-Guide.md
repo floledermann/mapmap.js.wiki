@@ -1,4 +1,6 @@
-### Asynchronous Resource Loading
+### Getting started
+
+### Asynchronous resource loading
 
 Usually, browser-based applications require an asynchronous programming model using callback functions if external data should be loaded. If multiple data files must be loaded, this can lead to complex code to ensure all resources have been loaded before proceeding with their processing. mapmap.js handles the loading of geometry and data internally and exposes a pseudo-synchronous API for primary functionality that ensures all resources have been loaded before any operations are performed on them.
 
@@ -22,20 +24,20 @@ map.geometry('admin.topojson', 'iso')
 
 The `.then()` method also allows the map object to be used as a [Thenable](https://promisesaplus.com/).
 
-### Metadata Specification
+### Metadata specification
 
-#### Metadata Selectors
+#### Metadata selectors
 
-#### Labels & Text Formatting
+#### Labels & text formatting
 
-#### Quantitative Scales
+#### Quantitative scales
 
-#### Ordinal Scales
+#### Ordinal scales
 
-#### Undefined Values
+#### Undefined values
 
 
-### Data Processing with Map/Reduce
+### Data processing with Map/Reduce
 
 Data from CSV or JSON files can be joined with features specified in 
 GeoJSON even if the structure or field names do not match. Simple joins 
@@ -96,9 +98,9 @@ map.geometry('districts.geojson', 'iso')
     });
 ```
 
-### Visual Attributes & Symbolization
+### Visual attributes & symbolization
 
 
 ### Interaction
 
-### Coordinate Systems & Anchors
+### Coordinate systems & anchors
