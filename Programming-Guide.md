@@ -26,7 +26,7 @@ The `.then()` method also allows the map object to be used as a [Thenable](https
 
 #### Metadata Selectors
 
-#### Labels
+#### Labels & Text Formatting
 
 #### Quantitative Scales
 
