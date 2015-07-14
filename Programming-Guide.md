@@ -1,4 +1,4 @@
-### Getting started
+### Getting started & general concepts
 
 ### Asynchronous resource loading
 
