@@ -1,4 +1,59 @@
-### Getting started & general concepts
+### Getting started
+
+mapmap.js turns an SVG element into an interactive map. Currently, the SVG element must be present in the HTML code, and a reference to it or a selector expression must be passed to the `mapmap()` function. Furthermore, as SVG elements don't have an inherent size, *you need to set the width and height attributes of the SVG element* to specify the aspect ratio and abstract resolution of your map. You can use CSS to override these and define the actual dimensions of your map.
+
+In order to correctly position HTML-based overlays (like legends or mouseover information) on the map, the SVG element must be contained inside a *positioned element*, i.e. an element with `position:` `absolute`, `relative` or `fixed`.
+
+A typical HTML setup would look like:
+
+```html
+<style type="text/css">
+.mapWrapper {position: relative;}
+</style>
+
+<!-- ... -->
+
+<div class="mapWrapper">
+<svg id="mapEl" width="800" height="400"></svg>
+</div>
+```
+
+The most simple map you can create will just render some GeoJSON:
+
+```js
+var map = mapmap('#mapEl')
+    .geometry('mygeodata.geojson');
+```
+
+### General concepts & conventions
+
+#### Method chaining
+
+mapmap.js supports method chaining, supporting a concise and declarative programming style. This means that most methods of the map object return `this`, allowing you to subsequently call another method on the map.
+
+Methods that return values are named `getXyz` to distinguish them from chainable methods.
+
+#### Options
+
+Most methods in the mapmap API take only a minimum amount of parameters -- usually the ones that must always be specified -- and an additional *options* parameter to pass optional parameters. The options parameter is a plain JavaScript object, and the API Documentation lists the available options and their default values.
+
+```js
+// initialize a map with German localization
+var map = mapmap('#mapEl', { language: 'de' });
+```
+
+In some cases, there is a default option, so if the options is not an object but a string or function it is assigned to the default option. This is indicated in the API documentation if the options parameter is named like `keyOrOptions` or similar - meaning that if `keyOrOptions is not an plain object, it will be assigned to the *key* option.
+
+```js
+map.geometry('mygeodata.geojson', 'iso');
+```
+
+is equivalent to
+
+```js
+map.geometry('mygeodata.geojson', { key: 'iso' });
+```
+
 
 ### Asynchronous resource loading
 
@@ -26,7 +81,30 @@ The `.then()` method also allows the map object to be used as a [Thenable](https
 
 ### Metadata specification
 
+The properties of individual fields or groups of fields can be described by passing metadata specifiers to the map. The `meta()` method takes a plain JS object, listing a number of *metadata selectors* (filednames with wildcard support) and associated metadata specifiers. 
+
 #### Metadata selectors
+
+A metadata selector is a string containing a fieldname, or a regular expression for more complex matching. String selectors may use the `*` wildcard to replace an arbitrary number of characters or the `?` wildcard to replace a single character. By using wildcards, you can assign identical metadata to similar fields - e.g. `pop_*` would assign the metadata specification to all fields starting with "pop_".
+
+All metadata specifiers that match a given filed name will be applied to the field in order of their *specificity*. Specificity is is defined as the length of the string without wildcards, or the length of the regular expression. By exploiting specificity, you can apply metadata specifications in a cascading manner, using wildcards to express properties for a group of fields and then specifying per-field overrides (e.g. the human-readable label for the field) on an individual basis.
+
+```js
+map.meta({
+	'unemployment_*': {
+		label: "Overall Unemployment Rate",
+		valueLabel: "Unemployment Rate",
+		numberFormat: '%',
+		color: colorbrewer.YlOrRd[6]
+	},
+	'umemployment_m': {
+		label: "Male Unemployment, 2014"
+	},
+	'umemployment_f': {
+		label: "Female Unemployment, 2014"
+	}
+});
+```
 
 #### Labels & text formatting
 
