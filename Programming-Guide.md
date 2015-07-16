@@ -183,4 +183,4 @@ map.geometry('districts.geojson', 'iso')
 
 ### Coordinate systems & anchors
 
-*\[Documentation in Progress\]*
+*\[Documentation in Progress...\]*
