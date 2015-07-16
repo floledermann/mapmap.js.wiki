@@ -91,13 +91,13 @@ All metadata specifiers that match a given filed name will be applied to the fie
 
 ```js
 map.meta({
-	'unemployment_*': {
+	'unemployment_*': { // applies to all unemployment fields
 		label: "Overall Unemployment Rate",
 		valueLabel: "Unemployment Rate",
 		numberFormat: '%',
 		color: colorbrewer.YlOrRd[6]
 	},
-	'umemployment_m': {
+	'umemployment_m': { // this is more specific, so will override above
 		label: "Male Unemployment, 2014"
 	},
 	'umemployment_f': {
