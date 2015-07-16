@@ -108,19 +108,19 @@ map.meta({
 
 #### Labels & text formatting
 
-TODO. See [API documentation](API-Documentation#mapmetametadata) for a list of available metadata attributes.
+*TO DO*. See [API documentation](API-Documentation#mapmetametadata) for a list of available metadata attributes.
 
 #### Quantitative scales
 
-TODO. See [API documentation](API-Documentation#mapmetametadata) for a list of available metadata attributes.
+*TO DO*. See [API documentation](API-Documentation#mapmetametadata) for a list of available metadata attributes.
 
 #### Ordinal scales
 
-TODO. See [API documentation](API-Documentation#mapmetametadata) for a list of available metadata attributes.
+*TO DO*. See [API documentation](API-Documentation#mapmetametadata) for a list of available metadata attributes.
 
 #### Undefined values
 
-TODO. See [API documentation](API-Documentation#mapmetametadata) for a list of available metadata attributes.
+*TO DO*. See [API documentation](API-Documentation#mapmetametadata) for a list of available metadata attributes.
 
 ### Data processing with Map/Reduce
 
@@ -185,9 +185,14 @@ map.geometry('districts.geojson', 'iso')
 
 ### Visual attributes & symbolization
 
+*TO DO*
+
 ### Map view, coordinate systems & anchors
+
+*TO DO*
 
 ### Interaction
 
+*TO DO*
 
-*\[Documentation in Progress...\]*
+*\[Documentation in progress... stay tuned...\]*
