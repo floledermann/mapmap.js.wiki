@@ -124,6 +124,7 @@ Field Name | Default | Description
 -----------|---------|-------------
 `label` |  | Full human-readable label for the field, e.g. "Overall Unemployment Rate 2014". If not set, the field name is used.
 `valueLabel` |  | Shorter field label to use in places where a value is shown, e.g. "Unemployment Rate". If not set, *label* is used.
+`valueUnit` | `null` | A unit to print after textual representations of the value, e.g. 'Persons' or 'm²'.
 `scale` | `'quantize'` | The scale to use for transforming the value. Either the name one of [D3's scales](https://github.com/mbostock/d3/wiki/Scales) or a function transforming an input value into an output value.
 `domain` |  | Array containing the domain of values for the field. If not set, for numeric scales the min/max values of the actual data are used, for ordinal scales all values present are used as domain.
 `numberFormat` | `'.01f'` | A specifier string for [D3's Number formatting function](https://github.com/mbostock/d3/wiki/Formatting#numbers) or a function taking a number and returning a string. *(Note that `'d'` ignores non-integer values, so if you want to round float values you have to use `'0f'`.)*
