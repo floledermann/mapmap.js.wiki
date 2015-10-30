@@ -126,7 +126,7 @@ Field Name | Default | Description
 `valueLabel` |  | Shorter field label to use in places where a value is shown, e.g. "Unemployment Rate". If not set, *label* is used.
 `scale` | `'quantize'` | The scale to use for transforming the value. Either the name one of [D3's scales](https://github.com/mbostock/d3/wiki/Scales) or a function transforming an input value into an output value.
 `domain` |  | Array containing the domain of values for the field. If not set, for numeric scales the min/max values of the actual data are used, for ordinal scales all values present are used as domain.
-`numberFormat` | `'.01f'` | A specifier string for [D3's Number formatting function](https://github.com/mbostock/d3/wiki/Formatting#numbers) or a function taking a number and returning a string. *Note that `d` ignores non-integer values, so if you want to round float values you have to use `0f`*
+`numberFormat` | `'.01f'` | A specifier string for [D3's Number formatting function](https://github.com/mbostock/d3/wiki/Formatting#numbers) or a function taking a number and returning a string. *(Note that `d` ignores non-integer values, so if you want to round float values you have to use `0f`)*
 `colors` | *[Colorbrewer YlGnBu\[6\]](http://colorbrewer2.org/?type=sequential&scheme=YlGnBu&n=6)* | Array containing the output domain for color values
 `valueLabels` | | For ordinal data, one entry for each value in domain. The human-readable representation of the value.
 `undefinedValue` | `'undefined'` | The value of the field if not present in the source data. By default, this is replaced by the string `'undefined'`; If you want to retain undefined values, set it to `null` or `undefined`.
