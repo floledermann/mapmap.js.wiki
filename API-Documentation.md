@@ -130,6 +130,8 @@ Field Name | Default | Description
 `colors` | *[Colorbrewer YlGnBu\[6\]](http://colorbrewer2.org/?type=sequential&scheme=YlGnBu&n=6)* | Array containing the output domain for color values
 `valueLabels` | | For ordinal data, one entry for each value in domain. The human-readable representation of the value.
 `undefinedValue` | `'undefined'` | The value of the field if not present in the source data. By default, this is replaced by the string `'undefined'`; If you want to retain undefined values, set it to `null` or `undefined`.
+`undefinedLabel` | `'undefined'` | The textual representation of the field value if undefined. This will be shown in tooltips etc.
+`undefinedColor` | `'transparent'` | The color value to be used if the field is undefined.
 
 Additional metadata fields can be defined and used by applications or plug-ins.
 
