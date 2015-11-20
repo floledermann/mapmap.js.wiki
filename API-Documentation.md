@@ -130,8 +130,8 @@ Field Name | Default | Description
 `numberFormat` | `'.01f'` | A specifier string for [D3's Number formatting function](https://github.com/mbostock/d3/wiki/Formatting#numbers) or a function taking a number and returning a string. *(Note that `'d'` ignores non-integer values, so if you want to round float values you have to use `'0f'`.)*
 `colors` | *[Colorbrewer YlGnBu\[6\]](http://colorbrewer2.org/?type=sequential&scheme=YlGnBu&n=6)* | Array containing the output domain for color values
 `valueLabels` | | For ordinal data, one entry for each value in domain. The human-readable representation of the value.
-`undefinedValue` | `'undefined'` | The value of the field if not present in the source data. By default, this is replaced by the string `'undefined'`; If you want to retain undefined values, set it to `null` or `undefined`.
-`undefinedLabel` | `'undefined'` | The textual representation of the field value if undefined. This will be shown in tooltips etc.
+`undefinedValue` | `''` | The value of the field if not present in the source data. By default, the field is assigned the empty string as a value; If you want to retain undefined values, set it to `null` or `undefined`.
+`undefinedLabel` | `'no data'` (For `en` locale) | The textual representation of the field value if its value is equal the `undefinedValue`. This will be shown in tooltips etc. The default value is taken from the locale's `undefinedLabel` field, so this will respect the chosen locale.
 `undefinedColor` | `'transparent'` | The color value to be used if the field is undefined.
 
 Additional metadata fields can be defined and used by applications or plug-ins.
