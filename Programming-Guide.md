@@ -1,6 +1,6 @@
 ### Getting started
 
-mapmap.js turns an SVG element into an interactive map. Currently, the SVG element must be present in the HTML code, and a reference to it or a selector expression must be passed to the `mapmap()` function. Furthermore, as SVG elements don't have an inherent size, *you need to set the width and height attributes of the SVG element* to specify the aspect ratio and abstract resolution of your map. You can use CSS to override these and define the actual dimensions of your map.
+[mapmap.js](https://github.com/floledermann/mapmap.js) turns an SVG element into an interactive map. Currently, the SVG element must be present in the HTML code, and a reference to it or a selector expression must be passed to the `mapmap()` function. Furthermore, as SVG elements don't have an inherent size, *you need to set the width and height attributes of the SVG element* to specify the aspect ratio and abstract resolution of your map. You can use CSS to override these and define the actual dimensions of your map.
 
 In order to correctly position HTML-based overlays (like legends or mouseover information) on the map, the SVG element must be contained inside a *positioned element*, i.e. an element with `position:` `absolute`, `relative` or `fixed`.
 
