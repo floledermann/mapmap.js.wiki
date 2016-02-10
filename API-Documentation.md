@@ -1,4 +1,4 @@
-Most methods in the API specify only a minimum number of arguments - additional parameters can usually be passed through an `options` object.
+Most methods in the [mapmap.js](https://github.com/floledermann/mapmap.js) API specify only a minimum number of arguments - additional parameters can usually be passed through an `options` object.
 
 
 ## Creating the Map
