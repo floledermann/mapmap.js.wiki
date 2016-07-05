@@ -136,4 +136,4 @@ Field Name | Default | Description
 
 Additional metadata fields can be defined and used by applications or plug-ins.
 
-*\[Documentation in Progress...\]*
+*\[Documentation in Progress... [Use the source, Luke!](https://github.com/floledermann/mapmap.js/blob/master/src/index.js) \]*
